@@ -24,7 +24,7 @@ My research focuses on **computational and applied mathematics** — developing 
   <span class="zx-year">2026</span>
   <div>
     <h3>Dihedral-Symmetry-Preserving and Energy-Stable Spectral Schemes for the Two-Dimensional Anisotropic Phase-Field Dendritic Growth Model</h3>
-    <p class="zx-meta"><b>Zhaoqing Xu</b> (co-first), Jianan Li, Jiang Yang, Xiaofeng Yang · Accepted by <i>Computer Methods in Applied Mechanics and Engineering (CMAME)</i>, 2026.</p>
+    <p class="zx-meta"><b>Zhaoqing Xu</b> (co-first), Jianan Li, Jiang Yang, Xiaofeng Yang · <i>Computer Methods in Applied Mechanics and Engineering (CMAME)</i>, 464, 119495, 2026.</p>
   </div>
 </div>
 
