@@ -1,3 +1,6 @@
+<!-- ============ SNOWFALL — 暗色主题专属下雪（Starlink 风格） ============ -->
+<canvas class="zx-snow" id="zxSnow" aria-hidden="true"></canvas>
+
 <!-- ============ THEME SWITCHER — 配色切换器 ============ -->
 <div class="zx-themes" id="zxThemes" role="group" aria-label="Color theme switcher">
   <span class="zx-tlabel" id="zxTLabel">Ocean</span>
@@ -70,5 +73,131 @@
       apply(isDark(cur) ? 'ocean' : 'midnight');
     });
   }
+})();
+</script>
+
+<script>
+/* ============ SNOWFALL — dark themes only (Starlink-style) ============
+   Tiny white flakes drift down with a gentle sine sway; bigger flakes
+   fall faster (parallax). Runs ONLY while data-theme is a dark palette
+   (midnight / ember): a MutationObserver on <html> starts/stops the
+   requestAnimationFrame loop, so light themes pay zero CPU cost.
+   Honours prefers-reduced-motion; background tabs are naturally paused
+   by the browser (RAF stops firing) and the dt clamp prevents jumps. */
+(function () {
+  var canvas = document.getElementById('zxSnow');
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+  var root = document.documentElement;
+  var DARK_SET = { midnight: 1, ember: 1 };
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  var flakes = [];
+  var rafId = null;
+  var stopTimer = null;
+  var running = false;
+  var last = 0;
+  var W = 0, H = 0;
+
+  function makeFlake(anywhere) {
+    var r = 0.6 + Math.random() * 1.9;              /* 0.6–2.5 px radius */
+    return {
+      x: Math.random() * W,
+      y: anywhere ? Math.random() * H : -4 - Math.random() * 24,
+      r: r,
+      a: 0.25 + Math.random() * 0.6,                /* opacity 0.25–0.85 */
+      vy: 14 + r * 16 + Math.random() * 10,         /* px/s, bigger = faster */
+      amp: 6 + Math.random() * 18,                  /* sway amplitude, px/s */
+      phase: Math.random() * Math.PI * 2,
+      freq: 0.4 + Math.random() * 0.8               /* sway frequency, Hz-ish */
+    };
+  }
+
+  function seed() {
+    /* Density scales with viewport area; capped so 4K stays cheap. */
+    var target = Math.min(200, Math.round((W * H) / 9000));
+    flakes.length = 0;
+    for (var i = 0; i < target; i++) flakes.push(makeFlake(true));
+  }
+
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seed();
+  }
+
+  function frame(now) {
+    rafId = requestAnimationFrame(frame);
+    var dt = Math.min((now - last) / 1000, 0.05);   /* clamp tab-switch jumps */
+    last = now;
+    var t = now / 1000;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#fff';
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y += f.vy * dt;
+      f.x += Math.sin(f.phase + t * f.freq) * f.amp * dt;
+      if (f.y > H + 4) { flakes[i] = makeFlake(false); continue; }
+      if (f.x > W + 4) f.x = -4;
+      else if (f.x < -4) f.x = W + 4;
+      ctx.globalAlpha = f.a;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, 6.2832);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function start() {
+    if (running || reduceMotion.matches || document.hidden) return;
+    clearTimeout(stopTimer);
+    resize();
+    canvas.classList.add('on');                     /* CSS fade-in */
+    running = true;
+    last = performance.now();
+    rafId = requestAnimationFrame(frame);
+  }
+
+  function stop() {
+    canvas.classList.remove('on');                  /* CSS fade-out (0.8s) */
+    clearTimeout(stopTimer);
+    /* Keep drawing through the fade, then halt the loop entirely. */
+    stopTimer = setTimeout(function () {
+      if (canvas.classList.contains('on')) return;  /* re-enabled mid-fade */
+      running = false;
+      cancelAnimationFrame(rafId);
+      ctx.clearRect(0, 0, W, H);
+    }, 900);
+  }
+
+  function sync() {
+    var dark = !!DARK_SET[root.getAttribute('data-theme')];
+    if (dark && !reduceMotion.matches) start();
+    else stop();
+  }
+
+  /* React to every theme change (palette buttons + moon/sun toggle). */
+  new MutationObserver(sync).observe(root, {
+    attributes: true,
+    attributeFilter: ['data-theme']
+  });
+
+  window.addEventListener('resize', function () {
+    if (running) resize();
+  });
+
+  /* Page loaded in a background tab: start when it becomes visible. */
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) sync();
+  });
+
+  if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', sync);
+  else if (reduceMotion.addListener) reduceMotion.addListener(sync);
+
+  sync();
 })();
 </script>

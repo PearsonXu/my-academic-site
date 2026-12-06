@@ -1215,3 +1215,28 @@ html.zx-js .reveal[data-delay="3"] { transition-delay: 0.3s; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ------------------------------------------------------------
+   SNOWFALL — dark themes only (Starlink-style)
+   The canvas is fixed above the page but below the theme
+   switcher (z-index 999). JS toggles .on for a soft fade and
+   fully stops the animation loop on light themes.
+   ------------------------------------------------------------ */
+.zx-snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 998;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.zx-snow.on {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zx-snow { display: none; }
+}
