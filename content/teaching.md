@@ -8,9 +8,17 @@ layout: "single"
 
 # Teaching
 
-I believe teaching mathematics is about making the abstract *visible* — connecting rigorous argument to geometric intuition and computation. I have served as instructor of record for five semesters at the University of South Carolina.
+I believe teaching mathematics is about making the abstract *visible* — connecting rigorous argument to geometric intuition and computation. I have served as instructor of record for six semesters at the University of South Carolina.
 
 ## As Instructor of Record
+
+<div class="zx-list-row">
+  <span class="zx-year">2027</span>
+  <div>
+    <h3>MATH 115 — Precalculus</h3>
+    <p class="zx-meta">Instructor · University of South Carolina · Spring 2027</p>
+  </div>
+</div>
 
 <div class="zx-list-row">
   <span class="zx-year">2026</span>
@@ -106,7 +114,7 @@ Three principles guide my classroom:
 
 ## Materials
 
-Course notes, problem sets, and code demos are available on request. Selected teaching code lives on my [GitHub](https://github.com/PearsonXu).
+Course notes, problem sets, and code demos are available on request.
 
 ---
 

@@ -32,7 +32,7 @@ My research focuses on **computational and applied mathematics** — developing 
   <span class="zx-year">2026</span>
   <div>
     <h3>Unconditional Original Energy-Dissipative and MBP-Preserving Second-Order IMEX-RK Schemes for the Allen–Cahn Equation with Degenerate Mobility</h3>
-    <p class="zx-meta">Jianan Li, Tao Tang, <b>Zhaoqing Xu</b>, Jiang Yang · Submitted to <i>Journal of Scientific Computing (JSC)</i>, 2026.</p>
+    <p class="zx-meta">Jianan Li, Tao Tang, <b>Zhaoqing Xu</b>, Jiang Yang · Under review at <i>Journal of Scientific Computing (JSC)</i>, 2026.</p>
   </div>
 </div>
 
@@ -41,6 +41,14 @@ My research focuses on **computational and applied mathematics** — developing 
   <div>
     <h3>A Kelvin-Voigt-Regularized Dynamic Phase-Field Fracture Model and a Linear Fully Decoupled Scheme with an Unconditional Global Energy Bound</h3>
     <p class="zx-meta"><b>Zhaoqing Xu</b>, Xiaofeng Yang · Submitted to <i>Computer Methods in Applied Mechanics and Engineering (CMAME)</i>, 2026.</p>
+  </div>
+</div>
+
+<div class="zx-list-row">
+  <span class="zx-year">2026</span>
+  <div>
+    <h3>High-Order Algebraically Stable and Energy-Dissipative IEQ-DIGLM Schemes for Gradient Flows</h3>
+    <p class="zx-meta"><b>Zhaoqing Xu</b>, Xiaofeng Yang · Submitted to <i>Journal of Computational Physics (JCP)</i>, 2026.</p>
   </div>
 </div>
 
