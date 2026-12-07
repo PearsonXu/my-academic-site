@@ -13,18 +13,18 @@ My research focuses on **computational and applied mathematics** — developing 
 ## Publications
 
 <div class="zx-list-row">
-  <span class="zx-year">2026</span>
+  <span class="zx-year">2027</span>
   <div>
-    <h3>Efficient, Decoupled, Second- and Third-Order IMEX-RK Schemes with Original-Form Energy Stability for the Anisotropic Phase-Field Dendritic Growth Model</h3>
-    <p class="zx-meta">Jianan Li, <b>Zhaoqing Xu</b> (co-first), Jiang Yang, Xiaofeng Yang · <i>SIAM Journal on Scientific Computing (SISC)</i>, 48(2), B233–B261, 2026.</p>
+    <h3>Dihedral-Symmetry-Preserving and Energy-Stable Spectral Schemes for the Two-Dimensional Anisotropic Phase-Field Dendritic Growth Model</h3>
+    <p class="zx-meta"><b>Zhaoqing Xu</b> (co-first), Jianan Li, Jiang Yang, Xiaofeng Yang · <i>Computer Methods in Applied Mechanics and Engineering (CMAME)</i>, 464, 119495, 2027.</p>
   </div>
 </div>
 
 <div class="zx-list-row">
   <span class="zx-year">2026</span>
   <div>
-    <h3>Dihedral-Symmetry-Preserving and Energy-Stable Spectral Schemes for the Two-Dimensional Anisotropic Phase-Field Dendritic Growth Model</h3>
-    <p class="zx-meta"><b>Zhaoqing Xu</b> (co-first), Jianan Li, Jiang Yang, Xiaofeng Yang · <i>Computer Methods in Applied Mechanics and Engineering (CMAME)</i>, 464, 119495, 2026.</p>
+    <h3>Efficient, Decoupled, Second- and Third-Order IMEX-RK Schemes with Original-Form Energy Stability for the Anisotropic Phase-Field Dendritic Growth Model</h3>
+    <p class="zx-meta">Jianan Li, <b>Zhaoqing Xu</b> (co-first), Jiang Yang, Xiaofeng Yang · <i>SIAM Journal on Scientific Computing (SISC)</i>, 48(2), B233–B261, 2026.</p>
   </div>
 </div>
 
