@@ -319,6 +319,13 @@ h1, h2, h3, h4 {
   animation: zx-rise 0.7s 0.08s var(--ease-out) both;
 }
 
+/* Keep the Chinese name on a single line — CJK text otherwise breaks
+   between any two characters ("许" / "钊箐"). The line may wrap BEFORE
+   the name, but never inside it. */
+.zx-hero h1 .zx-name-zh {
+  white-space: nowrap;
+}
+
 .zx-hero h1 .zx-hl {
   color: var(--accent);
   font-style: italic;
