@@ -322,9 +322,12 @@ h1, h2, h3, h4 {
 }
 
 /* Keep the Chinese name on a single line — CJK text otherwise breaks
-   between any two characters ("许" / "钊箐"). The line may wrap BEFORE
-   the name, but never inside it. */
+   between any two characters ("许" / "钊箐"). display:block puts it on its
+   own line with an explicit margin-top, so the gap below the hand-drawn
+   underline is guaranteed by layout, not by fragile line-height math. */
 .zx-hero h1 .zx-name-zh {
+  display: block;
+  margin-top: 0.24em;
   white-space: nowrap;
 }
 
@@ -359,6 +362,9 @@ h1, h2, h3, h4 {
    tagline highlight, the name keeps its own ink color and upright style —
    only the decorative stroke is added. */
 .zx-hero h1 .zx-hl.zx-name-en {
+  /* inline-block gives the absolutely-positioned underline SVG a stable
+     box (plain inline boxes vary with font ascent/descent metrics). */
+  display: inline-block;
   color: inherit;
   font-style: normal;
 }
