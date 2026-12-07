@@ -353,6 +353,26 @@ h1, h2, h3, h4 {
   animation: zx-draw 0.9s 0.7s var(--ease-out) forwards;
 }
 
+/* Yellow hand-drawn underline under the English name: unlike the old
+   tagline highlight, the name keeps its own ink color and upright style —
+   only the decorative stroke is added. */
+.zx-hero h1 .zx-hl.zx-name-en {
+  color: inherit;
+  font-style: normal;
+}
+
+/* Fixed warm gold so the stroke reads yellow in every theme
+   (--accent-2 turns green/brown/teal in some palettes). */
+.zx-hero h1 .zx-hl.zx-name-en path {
+  stroke: #c98a12;
+}
+
+/* Brighter gold on the dark palettes for contrast against the night sky. */
+[data-theme="midnight"] .zx-hero h1 .zx-hl.zx-name-en path,
+[data-theme="ember"] .zx-hero h1 .zx-hl.zx-name-en path {
+  stroke: #e0a82e;
+}
+
 .zx-lede {
   /* Fluid size: full 1.12rem on desktop, eases down to ~1rem on phones
      so the intro adapts to the page instead of overflowing its column. */
