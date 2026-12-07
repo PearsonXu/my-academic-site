@@ -25,6 +25,9 @@ theme = "PaperMod"
   # 404. The page then renders with zero CSS: the nav collapses into a bare bullet
   # list and inline SVGs blow up to the 300x150 default. A stable URL can never
   # 404; the worst case is <=10 min of valid-but-slightly-older CSS.
+  # To eliminate even that staleness, layouts/_partials/head.html (local
+  # override) appends ?v=<FNV hash of the CSS content>: same stable path,
+  # but a fresh URL whenever the bundle changes, so caches update immediately.
   disableFingerprinting = true
 
 [params.profileMode]
